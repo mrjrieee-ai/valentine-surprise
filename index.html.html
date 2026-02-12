@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Maureen Ann ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:"Pacifico","Comic Sans MS",cursive;
+  background:linear-gradient(to bottom,#c1121f,#ffffff);
+  height:100vh;
+  overflow:hidden;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#ffccd5;
+  font-size:20px;
+  animation:floatUp 10s linear infinite;
+  opacity:.8;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  20%{opacity:.9;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* OVERLAYS */
+.overlay{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+  z-index:10;
+}
+
+#opening{
+  display:flex;
+  background:linear-gradient(to bottom,#c1121f,#ffffff);
+  color:white;
+  flex-direction:column;
+}
+
+button{
+  background:#c1121f;
+  color:white;
+  border:none;
+  padding:12px 28px;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+.secondary{
+  background:white;
+  color:#c1121f;
+  border:2px solid #c1121f;
+}
+
+/* MAIN CARD */
+.card{
+  background:white;
+  max-width:420px;
+  margin:auto;
+  margin-top:60px;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+.photo{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #c1121f;
+}
+
+.name{
+  font-size:36px;
+  color:#c1121f;
+}
+
+p{
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* MEMORIES */
+#memories{
+  background:linear-gradient(to bottom,#c1121f,#ffffff);
+  color:white;
+}
+
+.memories-layout{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+@media(min-width:768px){
+  .memories-layout{
+    flex-direction:row;
+    align-items:center;
+  }
+}
+
+#photoBox{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:320px;
+}
+
+#photoBox img{
+  max-width:100%;
+  max-height:80vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border-radius:20px;
+  border:4px solid white;
+}
+
+/* CAPTION */
+.caption{
+  margin-top:12px;
+  font-size:15px;
+  color:white;
+  text-shadow:
+    -1px -1px 0 #c1121f,
+     1px -1px 0 #c1121f,
+    -1px  1px 0 #c1121f,
+     1px  1px 0 #c1121f;
+}
+
+/* RIGHT SIDE */
+.memories-text{
+  flex:1;
+  font-size:24px;
+}
+
+#continueBtn{
+  display:none;
+}
+
+/* FINAL */
+#surprise{
+  background:linear-gradient(to bottom,#c1121f,#ffffff);
+  color:white;
+}
+
+.details{
+  font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="music.mp3"></audio>
+
+<!-- OPENING -->
+<div class="overlay" id="opening">
+  <h1>For Maureen Ann ❤️</h1>
+  <p>Please open it my baby</p>
+  <button id="openBtn">Open ❤️</button>
+</div>
+
+<!-- MAIN CARD -->
+<div class="card" id="mainCard" style="display:none">
+  <img src="maureen.jpg" class="photo">
+  <div class="name">Maureen Ann</div>
+  <p>
+    Hi misis, I hope this makes you smile.  
+    You know I’m not good at coding—kaya nga nag-shift ako ng course AHHAHAHA—  
+    but I really hope this works.  
+    <br><br>I love you.
+  </p>
+  <p><strong>Will you be my Valentine?</strong></p>
+  <button onclick="showMemories()">Yes ❤️</button>
+  <button class="secondary">Let me think 🤍</button>
+</div>
+
+<!-- MEMORIES -->
+<div class="overlay" id="memories">
+  <div class="memories-layout">
+    <div id="photoBox">
+      <img id="slideImg" src="pic1.jpg">
+    </div>
+    <div class="memories-text">
+      <h2>Before ko i-reveal ang place ng date natin ❤️</h2>
+      <p>Watch muna natin ang memories natin for the past 2 years 💕</p>
+      <div class="caption" id="caption"></div>
+      <button id="continueBtn">Continue ❤️</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL SURPRISE -->
+<div class="overlay" id="surprise">
+  <div>
+    <h1>It’s a date ❤️</h1>
+    <div class="details">
+      📅 February 14, 2026 – 7PM<br>
+      📍 Antro Kitchen & Tap. It’s on me, okie?
+    </div>
+    <p>Love, <strong>Majiee</strong></p>
+  </div>
+</div>
+
+<script>
+const slides=[
+ {img:"pic1.jpg",cap:"Celebrating your second birthday together 🎂💕"},
+ {img:"pic2.jpg",cap:"Our first gig together, and it was your favorite band"},
+ {img:"pic3.jpg",cap:"Our first museum visit together. Kailan kaya ang next? 🖼️✨"},
+ {img:"pic4.jpg",cap:"Our first meet,ayaw na naming maghiwalay 😆❤️"},
+ {img:"pic5.jpg",cap:"The day it all began"},
+ {img:"pic6.jpg",cap:"You on our first Valentine’s Day"},
+ {img:"pic7.jpg",cap:"First staycation together, masusundan na YEEEY"},
+ {img:"pic8.jpg",cap:"Our very first coffee date"},
+ {img:"pic9.jpg",cap:"Celebrating our second New Year together ✨"},
+ {img:"pic10.jpg",cap:"Graduation was more special because we experienced it together 🎓❤️"}
+];
+
+let i=0;
+
+// Make Open button clickable on mobile
+document.addEventListener("DOMContentLoaded", function(){
+  document.getElementById("openBtn").addEventListener("click", openCard);
+});
+
+function openCard(){
+  document.getElementById("opening").style.display="none";
+  document.getElementById("mainCard").style.display="block";
+}
+
+function showMemories(){
+  document.getElementById("mainCard").style.display="none";
+  document.getElementById("memories").style.display="flex";
+  document.getElementById("bgMusic").play();
+  runSlide();
+}
+
+function runSlide(){
+ if(i<slides.length){
+  slideImg.src=slides[i].img;
+  caption.innerText=slides[i].cap;
+  i++;
+  setTimeout(runSlide,7000);
+ }else{
+  document.getElementById("continueBtn").style.display="inline-block";
+ }
+}
+
+document.getElementById("continueBtn").addEventListener("click", showSurprise);
+
+function showSurprise(){
+  document.getElementById("memories").style.display="none";
+  document.getElementById("surprise").style.display="flex";
+}
+
+/* Floating hearts */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(14+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+},700);
+</script>
+
+</body>
+</html>
